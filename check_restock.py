@@ -41,6 +41,7 @@ def check():
     response.raise_for_status()
     return response.json()
 
+PAGE_LINK = PAGE_URL.replace('&', '&amp;')   # 텔레그램 HTML 안의 주소
 send_telegram(f"👀 <b>수영 접수 확인을 시작했어요</b>\n종로구민회관 {TARGET_CLASS}")
 
 for i in range(1, TOTAL_CHECKS + 1):
@@ -61,7 +62,7 @@ for i in range(1, TOTAL_CHECKS + 1):
                         f"🔔 <b>접수가 열렸어요</b>\n"
                         f"종로구민회관 {TARGET_CLASS}\n\n"
                         f"확인한 시각: {now}\n\n"
-                        f"<a href=\"{PAGE_URL.replace(chr(38), chr(38) + "amp;")}\">신청 페이지 열기</a>"
+                        f"<a href=\"{PAGE_LINK}\">신청 페이지 열기</a>"
                     )
                     send_telegram(msg)
                     print(f"[{now}] 텔레그램 알림 발송 완료")
