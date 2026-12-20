@@ -16,7 +16,8 @@ CHECK_INTERVAL = 60
 
 def send_telegram(message):
     url = f'https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage'
-    requests.post(url, data={'chat_id': TELEGRAM_CHAT_ID, 'text': message}, timeout=10)
+    requests.post(url, data={'chat_id': TELEGRAM_CHAT_ID, 'text': message, 'parse_mode': 'HTML',
+                             'disable_web_page_preview': 'true'}, timeout=10)
 
 
 def check():
@@ -40,7 +41,7 @@ def check():
     response.raise_for_status()
     return response.json()
 
-send_telegram("워크플로우 시작")
+send_telegram(f"👀 <b>수영 접수 확인을 시작했어요</b>\n종로구민회관 {TARGET_CLASS}")
 
 for i in range(1, TOTAL_CHECKS + 1):
     now = datetime.now().strftime("%H:%M:%S")
@@ -57,10 +58,10 @@ for i in range(1, TOTAL_CHECKS + 1):
 
                 if status == 'R':
                     msg = (
-                        f"[종로구민회관 수강신청 알림]\n"
-                        f"{TARGET_CLASS} 접수 시작!\n"
-                        f"지금 바로 신청하세요!\n\n"
-                        f"{PAGE_URL}"
+                        f"🔔 <b>접수가 열렸어요</b>\n"
+                        f"종로구민회관 {TARGET_CLASS}\n\n"
+                        f"확인한 시각: {now}\n\n"
+                        f"<a href=\"{PAGE_URL.replace(chr(38), chr(38) + "amp;")}\">신청 페이지 열기</a>"
                     )
                     send_telegram(msg)
                     print(f"[{now}] 텔레그램 알림 발송 완료")
